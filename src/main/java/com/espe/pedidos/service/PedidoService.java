@@ -11,6 +11,9 @@ import java.util.function.Predicate;
 import java.util.function.Function;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import java.time.Duration;
 
 @Service
 public class PedidoService {
@@ -85,4 +88,30 @@ public class PedidoService {
         obtenerPedidosAprobados().forEach(mostrarPedido);
         LOGGER.info("{}", mensajeEstado.get());
     }
+
+    // PROGRAMACION REACTIVA
+    // Flux: consultar todos los pedidos
+    public Flux<Pedido> listarPedidosReactivos() {
+        return Flux.fromIterable(pedidos);
+    }
+
+    // Flux: filtrar pedidos aprobados con total >= 100
+    public Flux<Pedido> listarAprobadosReactivos() {
+        return Flux.fromIterable(pedidos)
+                .filter(pedidoValido);
+    }
+
+    // Mono: consultar un pedido por su identificador
+    public Mono<Pedido> buscarPedidoPorId(Long id) {
+        return Flux.fromIterable(pedidos)
+                .filter(pedido -> pedido.getId().equals(id))
+                .next();
+    }
+
+    // SSE: emitir pedidos progresivamente
+    public Flux<Pedido> emitirEventosPedidos() {
+        return Flux.fromIterable(pedidos)
+                .delayElements(Duration.ofSeconds(1));
+    }
+
 }
