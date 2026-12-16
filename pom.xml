@@ -23,7 +23,6 @@
 	</properties>
 
 	<dependencies>
-
 		<!-- Programacion reactiva con Spring WebFlux -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -37,8 +36,7 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Pruebas de flujos reactivos Mono y Flux -->
-		<dependency>
+		<!-- Pruebas de flujos reactivos Mono y Flux -->		<dependency>
 			<groupId>io.projectreactor</groupId>
 			<artifactId>reactor-test</artifactId>
 			<scope>test</scope>

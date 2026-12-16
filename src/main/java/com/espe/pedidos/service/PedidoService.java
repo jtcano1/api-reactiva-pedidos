@@ -46,7 +46,7 @@ public class PedidoService {
     private static final Function<Pedido, String> obtenerCliente =
             pedido -> pedido.getCliente().toUpperCase(Locale.ROOT);
 
-    // mostrar un resumen en consola
+    // mostrar un resumen en la consola
     private static final Consumer<Pedido> mostrarPedido =
             pedido -> LOGGER.info(
                     "Pedido: {} | Cliente: {} | Total: ${} | Estado: {}",

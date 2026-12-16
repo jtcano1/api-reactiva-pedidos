@@ -43,7 +43,6 @@ public class PedidoController {
                         )
                 ));
     }
-
     // Emitir eventos progresivamente mediante SSE
     @GetMapping(value = "/eventos",
             produces = MediaType.TEXT_EVENT_STREAM_VALUE)

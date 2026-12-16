@@ -106,3 +106,26 @@ Las 18 pruebas se ejecutaron correctamente, sin fallos, errores ni pruebas omiti
 ## Pruebas manuales
 
 Se realizaron pruebas mediante Postman para verificar las respuestas HTTP, la consulta de pedidos, el filtrado de datos, el manejo de pedidos inexistentes y la emisión progresiva de eventos SSE.
+
+## Pruebas con Postman
+
+En la carpeta `postman` se incluye la colección de solicitudes HTTP utilizada para verificar el funcionamiento de la API.
+
+### Pasos para ejecutar las solicitudes
+
+1. Iniciar la aplicación Spring Boot.
+2. Abrir Postman y seleccionar la opción Import.
+3. Importar el archivo `postman/API_Pedidos.postman_collection.json`.
+4. Ejecutar las solicitudes disponibles en la colección.
+
+La colección contiene las siguientes solicitudes:
+
+| Solicitud | Endpoint |
+|---|---|
+| Listar todos los pedidos | GET /api/pedidos |
+| Listar pedidos aprobados | GET /api/pedidos/aprobados |
+| Buscar pedido existente | GET /api/pedidos/1 |
+| Buscar pedido inexistente | GET /api/pedidos/999 |
+| Emisión reactiva de eventos SSE | GET /api/pedidos/eventos |
+
+Las solicitudes están configuradas para utilizar la dirección `http://localhost:8080`.
